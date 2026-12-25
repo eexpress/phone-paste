@@ -17,6 +17,16 @@
 - 构建：`valac`、`meson`、`ninja`、`gettext`、GTK4 / GIO 开发包、`libqrcodegen-devel`（提供 `qrcodegen/qrcodegen.h` 与 `qrcodegen.pc`）
 - 运行：`libqrcodegen`（库）、`zip`（多文件打包）、`wl-copy` / `wl-paste`（Wayland 下读写 PRIMARY 与剪贴板）、`notify-send`
 
+## 下载
+
+最新 RPM 在 [Releases](https://github.com/eexpress/phone-paste/releases/latest) 页，仓库根目录也放了一份同名的预编译包。一条命令装好：
+
+```bash
+sudo dnf install https://github.com/eexpress/phone-paste/releases/latest/download/phone-paste-1.1.0-1.fc45.x86_64.rpm
+```
+
+目前只打包了 Fedora 45 x86_64 的 RPM；其他发行版请按上面的依赖从源码编译。
+
 ## 多语言
 
 桌面窗口、命令行提示、桌面通知和手机网页文案全部走 gettext：源码里的中文就是 msgid，译文放在 `po/`。
