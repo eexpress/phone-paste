@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           phone-paste
-Version:        2.0.0
+Version:        1.0.0
 Release:        1%{?dist}
 Summary:        局域网手机文本粘贴与文件互传工具（GTK4 二维码窗口）
 
@@ -41,5 +41,5 @@ Requires:       iproute
 %{_datadir}/icons/hicolor/scalable/apps/io.github.eexpress.PhonePaste.svg
 
 %changelog
-* Fri Dec 25 2026 eexpress - 2.0.0-1
+* Fri Dec 25 2026 eexpress - 1.0.0-1
 - 初始 RPM 打包：Vala/GTK4 移植版，libqrcodegen 内置二维码绘制
