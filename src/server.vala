@@ -25,7 +25,7 @@ namespace PhonePaste {
             } else {
                 InetAddress? ia = new InetAddress.from_string (host);
                 if (ia == null) {
-                    throw new IOError.FAILED ("无效监听地址: " + host);
+                    throw new IOError.FAILED (tr ("无效监听地址: ") + host);
                 }
                 var addr = new InetSocketAddress (ia, port);
                 SocketAddress effective;
@@ -94,7 +94,7 @@ namespace PhonePaste {
                 string[] lines = header_text.split ("\r\n");
                 string[] req_parts = lines[0].split (" ");
                 if (req_parts.length < 2) {
-                    send_json (output, 400, json_err ("请求格式错误"));
+                    send_json (output, 400, json_err (tr ("请求格式错误")));
                     try { conn.close (); } catch (Error e) {}
                     return;
                 }
@@ -124,9 +124,10 @@ namespace PhonePaste {
                 string raw_path = url_parts[0];
                 string query = url_parts.length > 1 ? url_parts[1] : "";
                 var qs = parse_query (query);
+                string? lang = negotiate_lang (headers.lookup ("accept-language"), qs.lookup ("lang"));
 
                 if (qs.lookup ("token") != access_token) {
-                    send_json (output, 403, json_err ("token 无效"));
+                    send_json (output, 403, json_err (tr_lang (lang, "token 无效")));
                     drain_and_close (input, content_length);
                     try { conn.close (); } catch (Error e) {}
                     return;
@@ -139,21 +140,21 @@ namespace PhonePaste {
 
                 if (method == "GET") {
                     if (segments.length == 0 || (segments.length == 1 && segments[0] == "index.html")) {
-                        send_text (output, 200, render_page (access_token), "text/html; charset=utf-8");
+                        send_text (output, 200, render_page (access_token, lang), "text/html; charset=utf-8");
                     } else if (segments.length == 1 && segments[0] == "clipboard") {
-                        handle_clipboard_snapshot (output);
+                        handle_clipboard_snapshot (output, lang);
                     } else if (segments.length == 2 && segments[0] == "dl") {
-                        handle_share_file (output, segments[1]);
+                        handle_share_file (output, segments[1], lang);
                     } else if (segments.length == 1 && segments[0] == "dl.zip") {
-                        handle_share_zip (output, qs);
+                        handle_share_zip (output, qs, lang);
                     } else {
                         send_json (output, 404, json_err ("not found"));
                     }
                 } else if (method == "POST") {
                     if (raw_path == "/upload") {
-                        handle_upload (input, output, headers, content_length);
+                        handle_upload (input, output, headers, content_length, lang);
                     } else if (raw_path == "/paste") {
-                        handle_paste (input, output, content_length);
+                        handle_paste (input, output, content_length, lang);
                     } else {
                         send_json (output, 404, json_err ("not found"));
                     }
@@ -233,19 +234,19 @@ namespace PhonePaste {
             send_text (output, code, json, "application/json; charset=utf-8");
         }
 
-        private void handle_paste (InputStream input, OutputStream output, int64 length) throws Error {
+        private void handle_paste (InputStream input, OutputStream output, int64 length, string? lang) throws Error {
             if (length > 4L * 1024 * 1024) {
-                send_json (output, 400, json_err ("请求体过大"));
+                send_json (output, 400, json_err (tr_lang (lang, "请求体过大")));
                 return;
             }
             uint8[]? raw = read_exact (input, length);
             if (raw == null) {
-                send_json (output, 400, json_err ("读取请求体失败"));
+                send_json (output, 400, json_err (tr_lang (lang, "读取请求体失败")));
                 return;
             }
             JVal? root = json_parse (bytes_to_str (raw));
             if (root == null || root.type != JType.OBJ) {
-                send_json (output, 400, json_err ("JSON 解析失败"));
+                send_json (output, 400, json_err (tr_lang (lang, "JSON 解析失败")));
                 return;
             }
             string text = "";
@@ -262,23 +263,24 @@ namespace PhonePaste {
             }
 
             if (text == "") {
-                send_json (output, 400, json_err ("文本为空"));
+                send_json (output, 400, json_err (tr_lang (lang, "文本为空")));
                 return;
             }
             if (text.char_count () > MAX_TEXT_CHARS) {
-                send_json (output, 400, json_err (@"文本过长（上限 $(MAX_TEXT_CHARS) 字符）"));
+                send_json (output, 400, json_err (tr_lang (lang, "文本过长（上限 %d 字符）").printf (MAX_TEXT_CHARS)));
                 return;
             }
 
             lock (paste_lock) {
                 if (!write_primary (text)) {
-                    send_json (output, 500, json_err ("写 PRIMARY 选区失败"));
+                    send_json (output, 500, json_err (tr_lang (lang, "写 PRIMARY 选区失败")));
                     return;
                 }
                 Thread.usleep (150000);
                 if (!injector.middle_click ()) {
                     send_json (output, 200,
-                        "{\"ok\":true,\"warning\":\"文本已写入 PRIMARY 选区，但无法自动点中键，请在目标框内手动按中键粘贴\"}");
+                        "{\"ok\":true,\"warning\":" +
+                        json_quote (tr_lang (lang, "文本已写入 PRIMARY 选区，但无法自动点中键，请在目标框内手动按中键粘贴")) + "}");
                     return;
                 }
                 if (enter_after) {
@@ -289,7 +291,7 @@ namespace PhonePaste {
             send_json (output, 200, "{\"ok\":true}");
         }
 
-        private void handle_clipboard_snapshot (OutputStream output) throws Error {
+        private void handle_clipboard_snapshot (OutputStream output, string? lang) throws Error {
             string text;
             string kind;
             string[] files = clipboard_snapshot (out text, out kind);
@@ -299,7 +301,7 @@ namespace PhonePaste {
             for (int i = 0; i < files.length; i++) {
                 string path = files[i];
                 string size_json = "null";
-                string size_text = "未知";
+                string size_text = tr_lang (lang, "未知");
                 bool is_dir = false;
                 try {
                     FileInfo info = File.new_for_path (path).query_info (
@@ -318,22 +320,26 @@ namespace PhonePaste {
             send_json (output, 200, sb.str);
         }
 
-        private string[]? selected_share_paths (HashTable<string, string> qs, out string err_json) {
+        private string[]? selected_share_paths (HashTable<string, string> qs, string? lang,
+                                                out string err_json, out int err_code) {
             string[] files = clipboard_snapshot_files_only ();
             string ids_token = parse_qs_value (qs, "ids");
             err_json = "";
+            err_code = 200;
             if (ids_token == "") {
                 return files;
             }
             string[] selected = {};
             foreach (string tok in ids_token.split (",")) {
                 if (!is_digits (tok)) {
-                    err_json = json_err ("无效的文件编号");
+                    err_code = 400;
+                    err_json = json_err (tr_lang (lang, "无效的文件编号"));
                     return null;
                 }
                 int64 idx = int64.parse (tok);
                 if (idx < 0 || idx >= files.length) {
-                    err_json = json_err ("文件编号不存在");
+                    err_code = 404;
+                    err_json = json_err (tr_lang (lang, "文件编号不存在"));
                     return null;
                 }
                 selected += files[idx];
@@ -354,24 +360,24 @@ namespace PhonePaste {
             return true;
         }
 
-        private void handle_share_file (OutputStream output, string index_text) throws Error {
+        private void handle_share_file (OutputStream output, string index_text, string? lang) throws Error {
             string[] files = clipboard_snapshot_files_only ();
             if (!is_digits (index_text)) {
-                send_json (output, 400, json_err ("无效的文件编号"));
+                send_json (output, 400, json_err (tr_lang (lang, "无效的文件编号")));
                 return;
             }
             int64 index = int64.parse (index_text);
             if (index < 0 || index >= files.length) {
-                send_json (output, 404, json_err ("文件编号不存在"));
+                send_json (output, 404, json_err (tr_lang (lang, "文件编号不存在")));
                 return;
             }
             string path = files[(int) index];
             if (!FileUtils.test (path, FileTest.EXISTS)) {
-                send_json (output, 404, json_err ("文件已不存在"));
+                send_json (output, 404, json_err (tr_lang (lang, "文件已不存在")));
                 return;
             }
             if (FileUtils.test (path, FileTest.IS_DIR)) {
-                send_json (output, 400, json_err ("目录请使用 ZIP 打包下载"));
+                send_json (output, 400, json_err (tr_lang (lang, "目录请使用 ZIP 打包下载")));
                 return;
             }
 
@@ -417,20 +423,20 @@ namespace PhonePaste {
             fis.close ();
         }
 
-        private void handle_share_zip (OutputStream output, HashTable<string, string> qs) throws Error {
+        private void handle_share_zip (OutputStream output, HashTable<string, string> qs, string? lang) throws Error {
             string err_json;
-            string[]? selected = selected_share_paths (qs, out err_json);
+            int err_code;
+            string[]? selected = selected_share_paths (qs, lang, out err_json, out err_code);
             if (selected == null) {
-                int code = err_json.contains ("不存在") ? 404 : 400;
-                send_json (output, code, err_json);
+                send_json (output, err_code, err_json);
                 return;
             }
             if (selected.length == 0) {
-                send_json (output, 404, json_err ("没有可下载的文件"));
+                send_json (output, 404, json_err (tr_lang (lang, "没有可下载的文件")));
                 return;
             }
             uint8[] zip_data;
-            string? err = build_share_zip (selected, out zip_data);
+            string? err = build_share_zip (selected, out zip_data, lang);
             if (err != null) {
                 send_json (output, 500, json_err (err));
                 return;
@@ -441,14 +447,15 @@ namespace PhonePaste {
         }
 
         private void handle_upload (InputStream input, OutputStream output,
-                                    HashTable<string, string> headers, int64 length) throws Error {
+                                    HashTable<string, string> headers, int64 length,
+                                    string? lang) throws Error {
             string? name = safe_upload_filename (headers.lookup ("x-filename") ?? "");
             if (name == null) {
-                send_json (output, 400, json_err ("缺少有效文件名"));
+                send_json (output, 400, json_err (tr_lang (lang, "缺少有效文件名")));
                 return;
             }
             if (length <= 0) {
-                send_json (output, 400, json_err ("文件为空"));
+                send_json (output, 400, json_err (tr_lang (lang, "文件为空")));
                 return;
             }
 
@@ -456,6 +463,7 @@ namespace PhonePaste {
             string target = unique_upload_path (directory, name);
             string saved_name = Path.get_basename (target);
             bool ok = false;
+            int err_status = 400;
             string? err_msg = null;
             try {
                 FileOutputStream fos = File.new_for_path (target).create (FileCreateFlags.NONE);
@@ -479,21 +487,22 @@ namespace PhonePaste {
                 ok = (remaining == 0);
                 if (!ok) {
                     Posix.unlink (target);
-                    err_msg = "上传数据不完整";
+                    err_msg = tr_lang (lang, "上传数据不完整");
                 }
             } catch (Error e) {
                 Posix.unlink (target);
-                err_msg = "保存失败：" + e.message;
+                err_status = 500;
+                err_msg = tr_lang (lang, "保存失败：%s").printf (e.message);
             }
 
             if (!ok) {
-                send_json (output, err_msg != null && err_msg.has_prefix ("保存失败") ? 500 : 400,
-                           json_err (err_msg ?? "上传失败"));
+                send_json (output, err_status,
+                           json_err (err_msg ?? tr_lang (lang, "上传失败")));
                 return;
             }
 
-            notify_desktop ("手机文件已上传",
-                @"$(saved_name)（$(human_size((uint64) length))）\n保存到 $(directory)");
+            notify_desktop (tr_lang (lang, "手机文件已上传"),
+                tr_lang (lang, "%s（%s）\n保存到 %s").printf (saved_name, human_size ((uint64) length), directory));
             send_json (output, 200,
                 "{\"ok\":true,\"filename\":" + json_quote (saved_name) +
                 ",\"directory\":" + json_quote (directory) + "}");

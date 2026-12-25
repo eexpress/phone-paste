@@ -1,0 +1,317 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: phone-paste 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 16:12+0800\n"
+"PO-Revision-Date: 2026-12-25 21:00+0800\n"
+"Last-Translator: eexpress <eexpress@users.noreply.github.com>\n"
+"Language-Team: ko\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/main.vala:20 src/page.vala:303
+msgid "手机粘贴"
+msgstr "폰 붙여넣기"
+
+#: src/main.vala:51
+msgid "复制"
+msgstr "복사"
+
+#: src/main.vala:80
+msgid "用法: phone-paste [--port 端口] [--host 地址] [--selftest] [--no-fix] [--print-udev]\n"
+msgstr "사용법: phone-paste [--port 포트] [--host 주소] [--selftest] [--no-fix] [--print-udev]\n"
+
+#: src/main.vala:81
+msgid "手机浏览器 ↔ 本机 PRIMARY 粘贴 / 双向文件传输工具（GTK4 窗口仅显示二维码）\n"
+msgstr "폰 브라우저 ↔ PC PRIMARY 붙여넣기 / 양방향 파일 전송 도구(GTK4 창에는 QR 코드만 표시)\n"
+
+#: src/main.vala:101
+msgid "# udev 规则（写入 /etc/udev/rules.d/70-phone-paste-uinput.rules）\n"
+msgstr "# udev 규칙(/etc/udev/rules.d/70-phone-paste-uinput.rules에 저장)\n"
+
+#: src/main.vala:103
+msgid "# 手动修复：一条条执行，可重复执行\n"
+msgstr "# 수동 수정: 한 줄씩 실행하세요(반복 실행 가능)\n"
+
+#: src/main.vala:115 src/main.vala:122
+msgid "无效端口\n"
+msgstr "유효하지 않은 포트입니다\n"
+
+#: src/main.vala:129
+#, c-format
+msgid "未知参数：%s\n"
+msgstr "알 수 없는 옵션: %s\n"
+
+#: src/main.vala:140
+#, c-format
+msgid "uinput 模块：%s\n"
+msgstr "uinput 모듈: %s\n"
+
+#: src/main.vala:140
+msgid "已加载"
+msgstr "로드됨"
+
+#: src/main.vala:140
+msgid "未加载"
+msgstr "로드되지 않음"
+
+#: src/main.vala:141
+#, c-format
+msgid "/dev/uinput 可写：%s\n"
+msgstr "/dev/uinput 쓰기 가능: %s\n"
+
+#: src/main.vala:141
+msgid "是"
+msgstr "예"
+
+#: src/main.vala:141
+msgid "否"
+msgstr "아니요"
+
+#: src/main.vala:142
+#, c-format
+msgid "注入后端：%s\n"
+msgstr "입력 주입 백엔드: %s\n"
+
+#: src/main.vala:144
+#, c-format
+msgid "创建虚拟设备并注入 Ctrl 单点：%s\n"
+msgstr "가상 장치 생성 및 Ctrl 단일 입력 테스트: %s\n"
+
+#: src/main.vala:144
+msgid "成功"
+msgstr "성공"
+
+#: src/main.vala:144
+msgid "失败"
+msgstr "실패"
+
+#: src/input.vala:114
+msgid "[uinput] /dev/uinput 不可写，开始自动修复……\n"
+msgstr "[uinput] /dev/uinput에 쓸 수 없어 자동 복구를 시작합니다…\n"
+
+#: src/input.vala:432
+msgid "uinput（内置虚拟鼠标，无需安装）"
+msgstr "uinput(내장 가상 마우스, 별도 설치 불필요)"
+
+#: src/input.vala:435
+msgid "外部工具 ydotool"
+msgstr "외부 도구 ydotool"
+
+#: src/input.vala:437
+msgid "无（只能手动中键粘贴）"
+msgstr "없음(수동 가운데 클릭 붙여넣기만 가능)"
+
+#: src/page.vala:267
+msgid "先输入文本"
+msgstr "먼저 텍스트를 입력하세요"
+
+#: src/page.vala:268
+msgid "发送中…"
+msgstr "보내는 중…"
+
+#: src/page.vala:269
+msgid "已粘贴到电脑 ✓"
+msgstr "PC에 붙여넣었습니다 ✓"
+
+#: src/page.vala:270
+msgid "失败：{1}"
+msgstr "실패: {1}"
+
+#: src/page.vala:271
+msgid "网络错误：{1}"
+msgstr "네트워크 오류: {1}"
+
+#: src/page.vala:272 src/page.vala:308
+msgid "上传文件到电脑"
+msgstr "PC로 파일 업로드"
+
+#: src/page.vala:273
+msgid "正在上传第 {1}/{2} 个：{3}"
+msgstr "업로드 중 {1}/{2}번째: {3}"
+
+#: src/page.vala:274
+msgid "上传中 {1}/{2}（{3}%）"
+msgstr "업로드 중 {1}/{2}({3}%)"
+
+#: src/page.vala:275
+msgid "网络错误"
+msgstr "네트워크 오류"
+
+#: src/page.vala:276
+msgid "：{1}"
+msgstr ": {1}"
+
+#: src/page.vala:277
+msgid "、"
+msgstr ", "
+
+#: src/page.vala:278
+msgid "；"
+msgstr "; "
+
+#: src/page.vala:279
+msgid "已上传 {1} 个文件到下载目录{2} ✓"
+msgstr "파일 {1}개를 다운로드 폴더에 업로드했습니다{2} ✓"
+
+#: src/page.vala:280
+msgid "成功 {1} 个，失败 {2} 个：{3}"
+msgstr "성공 {1}개, 실패 {2}개: {3}"
+
+#: src/page.vala:281
+msgid "所选文件均为空文件，未上传"
+msgstr "선택한 파일이 모두 비어 있어 업로드하지 않았습니다"
+
+#: src/page.vala:282
+msgid "；另有 {1} 个空文件已跳过"
+msgstr "; 빈 파일 {1}개를 추가로 건어너뛰었습니다"
+
+#: src/page.vala:283
+msgid "获取中…"
+msgstr "가져오는 중…"
+
+#: src/page.vala:284
+msgid "获取失败：{1}"
+msgstr "가져오기 실패: {1}"
+
+#: src/page.vala:285
+msgid "已粘贴到输入栏 ✓"
+msgstr "입력란에 붙여넣었습니다 ✓"
+
+#: src/page.vala:286
+msgid "对面剪贴板为空"
+msgstr "PC 클립보드가 비어 있습니다"
+
+#: src/page.vala:304
+msgid "在这里输入要发送的文本……\n使用 primary 鼠标中键粘贴文本模式，避免污染 clipboard 剪贴板。AI 的 TUI 界面拦截鼠标，此时需先在电脑按下 shift 键，再点发送按钮。"
+msgstr "보낼 텍스트를 여기에 입력하세요…\nCLIPBOARD를 오염시키지 않도록 primary 가운데 클릭 붙여넣기 방식을 사용합니다. AI TUI가 마우스를 가로채는 경우 PC에서 Shift 키를 누른 상태에서 보낼기 버튼을 누르세요."
+
+#: src/page.vala:305
+msgid "发送后回车"
+msgstr "보낶 후 Enter 누르기"
+
+#: src/page.vala:306
+msgid "发送后清空"
+msgstr "보낶 후 지우기"
+
+#: src/page.vala:307
+msgid "粘贴到电脑"
+msgstr "PC에 붙여넣기"
+
+#: src/page.vala:309
+msgid "获取对面的 clipboard 剪贴板内容，根据内容下载文件或者复制文本。"
+msgstr "PC의 clipboard 클립보드 내용을 가져와 파일을 다운로드하거나 텍스트를 복사합니다."
+
+#: src/page.vala:310
+msgid "获取对面的剪贴板"
+msgstr "PC 클립보드 가져오기"
+
+#: src/server.vala:28
+msgid "无效监听地址: "
+msgstr "유효하지 않은 수신 주소: "
+
+#: src/server.vala:97
+msgid "请求格式错误"
+msgstr "요청 형식이 올바르지 않습니다"
+
+#: src/server.vala:130
+msgid "token 无效"
+msgstr "토큰이 유효하지 않습니다"
+
+#: src/server.vala:239
+msgid "请求体过大"
+msgstr "요청 본문이 너무 큽니다"
+
+#: src/server.vala:244
+msgid "读取请求体失败"
+msgstr "요청 본문을 읽지 못했습니다"
+
+#: src/server.vala:249
+msgid "JSON 解析失败"
+msgstr "JSON 구문 분석에 실패했습니다"
+
+#: src/server.vala:266
+msgid "文本为空"
+msgstr "텍스트가 비어 있습니다"
+
+#: src/server.vala:270
+#, c-format
+msgid "文本过长（上限 %d 字符）"
+msgstr "텍스트가 너무 깁니다(최대 %d자)"
+
+#: src/server.vala:276
+msgid "写 PRIMARY 选区失败"
+msgstr "PRIMARY 선택 영역에 쓰지 못했습니다"
+
+#: src/server.vala:283
+msgid "文本已写入 PRIMARY 选区，但无法自动点中键，请在目标框内手动按中键粘贴"
+msgstr "텍스트를 PRIMARY 선택 영역에 썼지만 가운데 클릭을 자동으로 하지 못했습니다. 입력할 칸에서 직접 가운데 클릭하여 붙여넣으세요"
+
+#: src/server.vala:304
+msgid "未知"
+msgstr "알 수 없음"
+
+#: src/server.vala:336 src/server.vala:366
+msgid "无效的文件编号"
+msgstr "유효하지 않은 파일 번호입니다"
+
+#: src/server.vala:342 src/server.vala:371
+msgid "文件编号不存在"
+msgstr "파일 번호가 존재하지 않습니다"
+
+#: src/server.vala:376
+msgid "文件已不存在"
+msgstr "파일이 더 이상 존재하지 않습니다"
+
+#: src/server.vala:380
+msgid "目录请使用 ZIP 打包下载"
+msgstr "폴더는 ZIP 압축 다운로드를 사용하세요"
+
+#: src/server.vala:435
+msgid "没有可下载的文件"
+msgstr "다운로드할 파일이 없습니다"
+
+#: src/server.vala:454
+msgid "缺少有效文件名"
+msgstr "유효한 파일 이름이 없습니다"
+
+#: src/server.vala:458
+msgid "文件为空"
+msgstr "파일이 비어 있습니다"
+
+#: src/server.vala:490
+msgid "上传数据不完整"
+msgstr "업로드된 데이터가 완전하지 않습니다"
+
+#: src/server.vala:495
+#, c-format
+msgid "保存失败：%s"
+msgstr "저장 실패: %s"
+
+#: src/server.vala:500
+msgid "上传失败"
+msgstr "업로드 실패"
+
+#: src/server.vala:504
+msgid "手机文件已上传"
+msgstr "폰 파일이 업로드되었습니다"
+
+#: src/server.vala:505
+#, c-format
+msgid "%s（%s）\n保存到 %s"
+msgstr "%s(%s)\n저장 위치: %s"
+
+#: src/util.vala:338
+msgid "无法创建临时目录"
+msgstr "임시 폴더를 만들 수 없습니다"
+
+#: src/util.vala:358
+msgid "打包失败（请确认已安装 zip 命令）"
+msgstr "압축에 실패했습니다(zip 명령이 설치되어 있는지 확인하세요)"
+
+#: src/util.vala:376
+msgid "读取打包文件失败"
+msgstr "생성된 압축 파일을 읽지 못했습니다"

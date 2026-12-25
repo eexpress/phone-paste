@@ -1,0 +1,317 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: phone-paste 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 16:12+0800\n"
+"PO-Revision-Date: 2026-12-25 21:00+0800\n"
+"Last-Translator: eexpress <eexpress@users.noreply.github.com>\n"
+"Language-Team: de\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/main.vala:20 src/page.vala:303
+msgid "手机粘贴"
+msgstr "Handy-Einfügen"
+
+#: src/main.vala:51
+msgid "复制"
+msgstr "Kopieren"
+
+#: src/main.vala:80
+msgid "用法: phone-paste [--port 端口] [--host 地址] [--selftest] [--no-fix] [--print-udev]\n"
+msgstr "Aufruf: phone-paste [--port PORT] [--host ADRESSE] [--selftest] [--no-fix] [--print-udev]\n"
+
+#: src/main.vala:81
+msgid "手机浏览器 ↔ 本机 PRIMARY 粘贴 / 双向文件传输工具（GTK4 窗口仅显示二维码）\n"
+msgstr "Handy-Browser ↔ PRIMARY-Einfügen am PC / bidirektionaler Dateiaustausch (GTK4-Fenster zeigt nur den QR-Code)\n"
+
+#: src/main.vala:101
+msgid "# udev 规则（写入 /etc/udev/rules.d/70-phone-paste-uinput.rules）\n"
+msgstr "# udev-Regel (nach /etc/udev/rules.d/70-phone-paste-uinput.rules schreiben)\n"
+
+#: src/main.vala:103
+msgid "# 手动修复：一条条执行，可重复执行\n"
+msgstr "# Manuelle Korrektur: einzeln ausführen, beliebig wiederholbar\n"
+
+#: src/main.vala:115 src/main.vala:122
+msgid "无效端口\n"
+msgstr "Ungültiger Port\n"
+
+#: src/main.vala:129
+#, c-format
+msgid "未知参数：%s\n"
+msgstr "Unbekannte Option: %s\n"
+
+#: src/main.vala:140
+#, c-format
+msgid "uinput 模块：%s\n"
+msgstr "uinput-Modul: %s\n"
+
+#: src/main.vala:140
+msgid "已加载"
+msgstr "geladen"
+
+#: src/main.vala:140
+msgid "未加载"
+msgstr "nicht geladen"
+
+#: src/main.vala:141
+#, c-format
+msgid "/dev/uinput 可写：%s\n"
+msgstr "/dev/uinput beschreibbar: %s\n"
+
+#: src/main.vala:141
+msgid "是"
+msgstr "ja"
+
+#: src/main.vala:141
+msgid "否"
+msgstr "nein"
+
+#: src/main.vala:142
+#, c-format
+msgid "注入后端：%s\n"
+msgstr "Eingabemethode: %s\n"
+
+#: src/main.vala:144
+#, c-format
+msgid "创建虚拟设备并注入 Ctrl 单点：%s\n"
+msgstr "Virtuelles Gerät erstellen und Ctrl tippen: %s\n"
+
+#: src/main.vala:144
+msgid "成功"
+msgstr "erfolgreich"
+
+#: src/main.vala:144
+msgid "失败"
+msgstr "fehlgeschlagen"
+
+#: src/input.vala:114
+msgid "[uinput] /dev/uinput 不可写，开始自动修复……\n"
+msgstr "[uinput] /dev/uinput ist nicht beschreibbar, automatische Reparatur wird gestartet…\n"
+
+#: src/input.vala:432
+msgid "uinput（内置虚拟鼠标，无需安装）"
+msgstr "uinput (eingebaute virtuelle Maus, keine Installation nötig)"
+
+#: src/input.vala:435
+msgid "外部工具 ydotool"
+msgstr "Externes Werkzeug ydotool"
+
+#: src/input.vala:437
+msgid "无（只能手动中键粘贴）"
+msgstr "keine (nur manuelles Einfügen per Mittelklick)"
+
+#: src/page.vala:267
+msgid "先输入文本"
+msgstr "Bitte zuerst Text eingeben"
+
+#: src/page.vala:268
+msgid "发送中…"
+msgstr "Wird gesendet…"
+
+#: src/page.vala:269
+msgid "已粘贴到电脑 ✓"
+msgstr "Auf den PC eingefügt ✓"
+
+#: src/page.vala:270
+msgid "失败：{1}"
+msgstr "Fehlgeschlagen: {1}"
+
+#: src/page.vala:271
+msgid "网络错误：{1}"
+msgstr "Netzwerkfehler: {1}"
+
+#: src/page.vala:272 src/page.vala:308
+msgid "上传文件到电脑"
+msgstr "Dateien auf den PC hochladen"
+
+#: src/page.vala:273
+msgid "正在上传第 {1}/{2} 个：{3}"
+msgstr "Lade {1}/{2} hoch: {3}"
+
+#: src/page.vala:274
+msgid "上传中 {1}/{2}（{3}%）"
+msgstr "Lade {1}/{2} ({3}%)"
+
+#: src/page.vala:275
+msgid "网络错误"
+msgstr "Netzwerkfehler"
+
+#: src/page.vala:276
+msgid "：{1}"
+msgstr ": {1}"
+
+#: src/page.vala:277
+msgid "、"
+msgstr ", "
+
+#: src/page.vala:278
+msgid "；"
+msgstr "; "
+
+#: src/page.vala:279
+msgid "已上传 {1} 个文件到下载目录{2} ✓"
+msgstr "{1} Datei(en) in den Download-Ordner hochgeladen{2} ✓"
+
+#: src/page.vala:280
+msgid "成功 {1} 个，失败 {2} 个：{3}"
+msgstr "{1} erfolgreich, {2} fehlgeschlagen: {3}"
+
+#: src/page.vala:281
+msgid "所选文件均为空文件，未上传"
+msgstr "Alle ausgewählten Dateien sind leer, nichts hochgeladen"
+
+#: src/page.vala:282
+msgid "；另有 {1} 个空文件已跳过"
+msgstr "; {1} weitere leere Datei(en) übersprungen"
+
+#: src/page.vala:283
+msgid "获取中…"
+msgstr "Wird abgerufen…"
+
+#: src/page.vala:284
+msgid "获取失败：{1}"
+msgstr "Abrufen fehlgeschlagen: {1}"
+
+#: src/page.vala:285
+msgid "已粘贴到输入栏 ✓"
+msgstr "In das Eingabefeld eingefügt ✓"
+
+#: src/page.vala:286
+msgid "对面剪贴板为空"
+msgstr "Die PC-Zwischenablage ist leer"
+
+#: src/page.vala:304
+msgid "在这里输入要发送的文本……\n使用 primary 鼠标中键粘贴文本模式，避免污染 clipboard 剪贴板。AI 的 TUI 界面拦截鼠标，此时需先在电脑按下 shift 键，再点发送按钮。"
+msgstr "Hier den zu sendenden Text eingeben…\nVerwendet PRIMARY mit Mittelklick-Einfügen, sodass die CLIPBOARD unangetastet bleibt. Wenn eine KI-TUI die Maus abfängt, halten Sie am PC Shift gedrückt und tippen dann auf Senden."
+
+#: src/page.vala:305
+msgid "发送后回车"
+msgstr "Nach dem Senden Enter drücken"
+
+#: src/page.vala:306
+msgid "发送后清空"
+msgstr "Nach dem Senden leeren"
+
+#: src/page.vala:307
+msgid "粘贴到电脑"
+msgstr "Auf den PC einfügen"
+
+#: src/page.vala:309
+msgid "获取对面的 clipboard 剪贴板内容，根据内容下载文件或者复制文本。"
+msgstr "Holt den Inhalt der PC-Zwischenablage, um Dateien herunterzuladen oder Text zu kopieren."
+
+#: src/page.vala:310
+msgid "获取对面的剪贴板"
+msgstr "PC-Zwischenablage abrufen"
+
+#: src/server.vala:28
+msgid "无效监听地址: "
+msgstr "Ungültige Lauschadresse: "
+
+#: src/server.vala:97
+msgid "请求格式错误"
+msgstr "Ungültiges Anfrageformat"
+
+#: src/server.vala:130
+msgid "token 无效"
+msgstr "Ungültiges Token"
+
+#: src/server.vala:239
+msgid "请求体过大"
+msgstr "Anfrageinhalt zu groß"
+
+#: src/server.vala:244
+msgid "读取请求体失败"
+msgstr "Anfrageinhalt konnte nicht gelesen werden"
+
+#: src/server.vala:249
+msgid "JSON 解析失败"
+msgstr "JSON-Analyse fehlgeschlagen"
+
+#: src/server.vala:266
+msgid "文本为空"
+msgstr "Text ist leer"
+
+#: src/server.vala:270
+#, c-format
+msgid "文本过长（上限 %d 字符）"
+msgstr "Text zu lang (maximal %d Zeichen)"
+
+#: src/server.vala:276
+msgid "写 PRIMARY 选区失败"
+msgstr "PRIMARY-Auswahl konnte nicht beschrieben werden"
+
+#: src/server.vala:283
+msgid "文本已写入 PRIMARY 选区，但无法自动点中键，请在目标框内手动按中键粘贴"
+msgstr "Text in die PRIMARY-Auswahl geschrieben, aber automatischer Mittelklick fehlgeschlagen; bitte manuell im Zielfeld mittelklicken"
+
+#: src/server.vala:304
+msgid "未知"
+msgstr "unbekannt"
+
+#: src/server.vala:336 src/server.vala:366
+msgid "无效的文件编号"
+msgstr "Ungültige Dateinummer"
+
+#: src/server.vala:342 src/server.vala:371
+msgid "文件编号不存在"
+msgstr "Dateinummer existiert nicht"
+
+#: src/server.vala:376
+msgid "文件已不存在"
+msgstr "Datei existiert nicht mehr"
+
+#: src/server.vala:380
+msgid "目录请使用 ZIP 打包下载"
+msgstr "Verwenden Sie für Ordner den ZIP-Download"
+
+#: src/server.vala:435
+msgid "没有可下载的文件"
+msgstr "Keine Dateien zum Herunterladen verfügbar"
+
+#: src/server.vala:454
+msgid "缺少有效文件名"
+msgstr "Gültiger Dateiname fehlt"
+
+#: src/server.vala:458
+msgid "文件为空"
+msgstr "Datei ist leer"
+
+#: src/server.vala:490
+msgid "上传数据不完整"
+msgstr "Hochgeladene Daten unvollständig"
+
+#: src/server.vala:495
+#, c-format
+msgid "保存失败：%s"
+msgstr "Speichern fehlgeschlagen: %s"
+
+#: src/server.vala:500
+msgid "上传失败"
+msgstr "Hochladen fehlgeschlagen"
+
+#: src/server.vala:504
+msgid "手机文件已上传"
+msgstr "Handy-Datei hochgeladen"
+
+#: src/server.vala:505
+#, c-format
+msgid "%s（%s）\n保存到 %s"
+msgstr "%s (%s)\nGespeichert unter %s"
+
+#: src/util.vala:338
+msgid "无法创建临时目录"
+msgstr "Temporäres Verzeichnis kann nicht erstellt werden"
+
+#: src/util.vala:358
+msgid "打包失败（请确认已安装 zip 命令）"
+msgstr "Archivierung fehlgeschlagen (bitte prüfen, ob der Befehl zip installiert ist)"
+
+#: src/util.vala:376
+msgid "读取打包文件失败"
+msgstr "Erstelltes Archiv konnte nicht gelesen werden"

@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           phone-paste
-Version:        1.0.0
+Version:        1.1.0
 Release:        1%{?dist}
 Summary:        局域网手机文本粘贴与文件互传工具（GTK4 二维码窗口）
 
@@ -11,6 +11,7 @@ BuildRequires:  gcc
 BuildRequires:  vala
 BuildRequires:  meson
 BuildRequires:  ninja-build
+BuildRequires:  gettext
 BuildRequires:  gtk4-devel
 BuildRequires:  libqrcodegen-devel
 
@@ -34,12 +35,16 @@ Requires:       iproute
 
 %install
 %meson_install
+%find_lang %{name}
 
-%files
+%files -f %{name}.lang
 %{_bindir}/phone-paste
 %{_datadir}/applications/io.github.eexpress.PhonePaste.desktop
 %{_datadir}/icons/hicolor/scalable/apps/io.github.eexpress.PhonePaste.svg
 
 %changelog
+* Fri Dec 25 2026 eexpress - 1.1.0-1
+- 接入 gettext 多语言：简体中文、英语、法语、德语、日语、韩语（含桌面窗口、命令行、手机网页与接口提示）
+- 手机网页按 Accept-Language 自动选择语言并支持页面内手动切换，打包 .mo 文件
 * Fri Dec 25 2026 eexpress - 1.0.0-1
 - 初始 RPM 打包：Vala/GTK4 移植版，libqrcodegen 内置二维码绘制

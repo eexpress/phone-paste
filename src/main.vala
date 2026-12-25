@@ -17,7 +17,7 @@ namespace PhonePaste {
 
         protected override void activate () {
             var win = new Gtk.ApplicationWindow (this);
-            win.title = "手机粘贴";
+            win.title = tr ("手机粘贴");
             win.default_width = 272;
             win.default_height = 356;
             win.resizable = false;
@@ -48,7 +48,7 @@ namespace PhonePaste {
             url_row.append (label);
 
             var copy_btn = new Gtk.Button.from_icon_name ("edit-copy-symbolic");
-            copy_btn.set_tooltip_text ("复制");
+            copy_btn.set_tooltip_text (tr ("复制"));
             copy_btn.valign = Gtk.Align.CENTER;
             copy_btn.clicked.connect (() => {
                 Gdk.Display? disp = Gdk.Display.get_default ();
@@ -77,11 +77,16 @@ namespace PhonePaste {
     }
 
     private void print_usage () {
-        stdout.printf ("用法: phone-paste [--port 端口] [--host 地址] [--selftest] [--no-fix] [--print-udev]\n");
-        stdout.printf ("手机浏览器 ↔ 本机 PRIMARY 粘贴 / 双向文件传输工具（GTK4 窗口仅显示二维码）\n");
+        stdout.printf (tr ("用法: phone-paste [--port 端口] [--host 地址] [--selftest] [--no-fix] [--print-udev]\n"));
+        stdout.printf (tr ("手机浏览器 ↔ 本机 PRIMARY 粘贴 / 双向文件传输工具（GTK4 窗口仅显示二维码）\n"));
     }
 
     public int main (string[] args) {
+        GLib.Intl.setlocale (GLib.LocaleCategory.ALL, "");
+        GLib.Intl.bindtextdomain (PhonePasteConfig.GETTEXT_PACKAGE, find_localedir ());
+        GLib.Intl.bind_textdomain_codeset (PhonePasteConfig.GETTEXT_PACKAGE, "UTF-8");
+        GLib.Intl.textdomain (PhonePasteConfig.GETTEXT_PACKAGE);
+
         uint16 port = 8765;
         string host = "0.0.0.0";
         bool selftest = false;
@@ -93,9 +98,9 @@ namespace PhonePaste {
                 print_usage ();
                 return 0;
             } else if (a == "--print-udev") {
-                stdout.printf ("# udev 规则（写入 /etc/udev/rules.d/70-phone-paste-uinput.rules）\n");
+                stdout.printf (tr ("# udev 规则（写入 /etc/udev/rules.d/70-phone-paste-uinput.rules）\n"));
                 stdout.printf ("KERNEL==\"uinput\", MODE=\"0660\", GROUP=\"input\", TAG+=\"uaccess\"\n\n");
-                stdout.printf ("# 手动修复：一条条执行，可重复执行\n");
+                stdout.printf (tr ("# 手动修复：一条条执行，可重复执行\n"));
                 stdout.printf ("printf 'uinput\\n' | sudo tee /etc/modules-load.d/uinput.conf\n");
                 stdout.printf ("sudo modprobe uinput\n");
                 stdout.printf ("printf '%%s\\n' 'KERNEL==\"uinput\", MODE=\"0660\", GROUP=\"input\", TAG+=\"uaccess\"' | sudo tee /etc/udev/rules.d/70-phone-paste-uinput.rules && sudo udevadm control --reload && sudo udevadm trigger --name-match=uinput --action=add\n");
@@ -107,21 +112,21 @@ namespace PhonePaste {
             } else if (a == "--port" && i + 1 < args.length) {
                 int64 p = int64.parse (args[++i]);
                 if (p < 1 || p > 65535) {
-                    stderr.printf ("无效端口\n");
+                    stderr.printf (tr ("无效端口\n"));
                     return 2;
                 }
                 port = (uint16) p;
             } else if (a.has_prefix ("--port=")) {
                 int64 p = int64.parse (a.substring (7));
                 if (p < 1 || p > 65535) {
-                    stderr.printf ("无效端口\n");
+                    stderr.printf (tr ("无效端口\n"));
                     return 2;
                 }
                 port = (uint16) p;
             } else if (a == "--host" && i + 1 < args.length) {
                 host = args[++i];
             } else {
-                stderr.printf ("未知参数：%s\n", a);
+                stderr.printf (tr ("未知参数：%s\n"), a);
                 print_usage ();
                 return 2;
             }
@@ -132,11 +137,11 @@ namespace PhonePaste {
         var injector = new Injector ();
 
         if (selftest) {
-            stdout.printf ("uinput 模块：%s\n", uinput_module_loaded () ? "已加载" : "未加载");
-            stdout.printf ("/dev/uinput 可写：%s\n", uinput_writable () ? "是" : "否");
-            stdout.printf ("注入后端：%s\n", injector.backend ());
+            stdout.printf (tr ("uinput 模块：%s\n"), uinput_module_loaded () ? tr ("已加载") : tr ("未加载"));
+            stdout.printf (tr ("/dev/uinput 可写：%s\n"), uinput_writable () ? tr ("是") : tr ("否"));
+            stdout.printf (tr ("注入后端：%s\n"), injector.backend ());
             bool ok = injector.selftest_devices ();
-            stdout.printf ("创建虚拟设备并注入 Ctrl 单点：%s\n", ok ? "成功" : "失败");
+            stdout.printf (tr ("创建虚拟设备并注入 Ctrl 单点：%s\n"), ok ? tr ("成功") : tr ("失败"));
             injector.close ();
             return ok ? 0 : 1;
         }

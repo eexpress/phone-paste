@@ -111,7 +111,7 @@ namespace PhonePaste {
             return false;
         }
 
-        if (!quiet) { stdout.printf ("[uinput] /dev/uinput 不可写，开始自动修复……\n"); }
+        if (!quiet) { stdout.printf (tr ("[uinput] /dev/uinput 不可写，开始自动修复……\n")); }
         if (!uinput_module_loaded ()) {
             if (!run_sudo (new string[] { "modprobe", "uinput" })) {
             }
@@ -429,12 +429,12 @@ namespace PhonePaste {
 
         public string backend () {
             if (mouse.available ()) {
-                return "uinput（内置虚拟鼠标，无需安装）";
+                return tr ("uinput（内置虚拟鼠标，无需安装）");
             }
             if (which ("ydotool")) {
-                return "外部工具 ydotool";
+                return tr ("外部工具 ydotool");
             }
-            return "无（只能手动中键粘贴）";
+            return tr ("无（只能手动中键粘贴）");
         }
 
         public bool enter () {

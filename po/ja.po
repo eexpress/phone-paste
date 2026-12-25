@@ -1,0 +1,317 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: phone-paste 1.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 16:12+0800\n"
+"PO-Revision-Date: 2026-12-25 21:00+0800\n"
+"Last-Translator: eexpress <eexpress@users.noreply.github.com>\n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/main.vala:20 src/page.vala:303
+msgid "手机粘贴"
+msgstr "スマホ貼り付け"
+
+#: src/main.vala:51
+msgid "复制"
+msgstr "コピー"
+
+#: src/main.vala:80
+msgid "用法: phone-paste [--port 端口] [--host 地址] [--selftest] [--no-fix] [--print-udev]\n"
+msgstr "使い方: phone-paste [--port ポート] [--host アドレス] [--selftest] [--no-fix] [--print-udev]\n"
+
+#: src/main.vala:81
+msgid "手机浏览器 ↔ 本机 PRIMARY 粘贴 / 双向文件传输工具（GTK4 窗口仅显示二维码）\n"
+msgstr "スマホブラウザ ↔ PC PRIMARY 貼り付け / 双方向ファイル転送ツール（GTK4 ウィンドウは QR コードのみ表示）\n"
+
+#: src/main.vala:101
+msgid "# udev 规则（写入 /etc/udev/rules.d/70-phone-paste-uinput.rules）\n"
+msgstr "# udev ルール（/etc/udev/rules.d/70-phone-paste-uinput.rules に書き込み）\n"
+
+#: src/main.vala:103
+msgid "# 手动修复：一条条执行，可重复执行\n"
+msgstr "# 手動修正：1 行ずつ実行してください（再実行しても安全です）\n"
+
+#: src/main.vala:115 src/main.vala:122
+msgid "无效端口\n"
+msgstr "無効なポート番号です\n"
+
+#: src/main.vala:129
+#, c-format
+msgid "未知参数：%s\n"
+msgstr "不明な引数：%s\n"
+
+#: src/main.vala:140
+#, c-format
+msgid "uinput 模块：%s\n"
+msgstr "uinput モジュール：%s\n"
+
+#: src/main.vala:140
+msgid "已加载"
+msgstr "読み込み済み"
+
+#: src/main.vala:140
+msgid "未加载"
+msgstr "未読み込み"
+
+#: src/main.vala:141
+#, c-format
+msgid "/dev/uinput 可写：%s\n"
+msgstr "/dev/uinput 書き込み可能：%s\n"
+
+#: src/main.vala:141
+msgid "是"
+msgstr "はい"
+
+#: src/main.vala:141
+msgid "否"
+msgstr "いいえ"
+
+#: src/main.vala:142
+#, c-format
+msgid "注入后端：%s\n"
+msgstr "入力注入バックエンド：%s\n"
+
+#: src/main.vala:144
+#, c-format
+msgid "创建虚拟设备并注入 Ctrl 单点：%s\n"
+msgstr "仮想デバイス作成と Ctrl 押下テスト：%s\n"
+
+#: src/main.vala:144
+msgid "成功"
+msgstr "成功"
+
+#: src/main.vala:144
+msgid "失败"
+msgstr "失敗"
+
+#: src/input.vala:114
+msgid "[uinput] /dev/uinput 不可写，开始自动修复……\n"
+msgstr "[uinput] /dev/uinput に書き込めないため、自動修復を開始します…\n"
+
+#: src/input.vala:432
+msgid "uinput（内置虚拟鼠标，无需安装）"
+msgstr "uinput（内蔵の仮想マウス、追加インストール不要）"
+
+#: src/input.vala:435
+msgid "外部工具 ydotool"
+msgstr "外部ツール ydotool"
+
+#: src/input.vala:437
+msgid "无（只能手动中键粘贴）"
+msgstr "なし（手動での中クリック貼り付けのみ）"
+
+#: src/page.vala:267
+msgid "先输入文本"
+msgstr "先にテキストを入力してください"
+
+#: src/page.vala:268
+msgid "发送中…"
+msgstr "送信中…"
+
+#: src/page.vala:269
+msgid "已粘贴到电脑 ✓"
+msgstr "PC に貼り付けました ✓"
+
+#: src/page.vala:270
+msgid "失败：{1}"
+msgstr "失敗：{1}"
+
+#: src/page.vala:271
+msgid "网络错误：{1}"
+msgstr "ネットワークエラー：{1}"
+
+#: src/page.vala:272 src/page.vala:308
+msgid "上传文件到电脑"
+msgstr "ファイルを PC にアップロード"
+
+#: src/page.vala:273
+msgid "正在上传第 {1}/{2} 个：{3}"
+msgstr "アップロード中 {1}/{2} 件目：{3}"
+
+#: src/page.vala:274
+msgid "上传中 {1}/{2}（{3}%）"
+msgstr "アップロード中 {1}/{2}（{3}%）"
+
+#: src/page.vala:275
+msgid "网络错误"
+msgstr "ネットワークエラー"
+
+#: src/page.vala:276
+msgid "：{1}"
+msgstr "：{1}"
+
+#: src/page.vala:277
+msgid "、"
+msgstr "、"
+
+#: src/page.vala:278
+msgid "；"
+msgstr "；"
+
+#: src/page.vala:279
+msgid "已上传 {1} 个文件到下载目录{2} ✓"
+msgstr "{1} 個のファイルをダウンロードフォルダにアップロードしました{2} ✓"
+
+#: src/page.vala:280
+msgid "成功 {1} 个，失败 {2} 个：{3}"
+msgstr "成功 {1} 件、失敗 {2} 件：{3}"
+
+#: src/page.vala:281
+msgid "所选文件均为空文件，未上传"
+msgstr "選択されたファイルはすべて空のため、アップロードしませんでした"
+
+#: src/page.vala:282
+msgid "；另有 {1} 个空文件已跳过"
+msgstr "（ほかに空のファイル {1} 件をスキップしました）"
+
+#: src/page.vala:283
+msgid "获取中…"
+msgstr "取得中…"
+
+#: src/page.vala:284
+msgid "获取失败：{1}"
+msgstr "取得に失敗しました：{1}"
+
+#: src/page.vala:285
+msgid "已粘贴到输入栏 ✓"
+msgstr "入力欄に貼り付けました ✓"
+
+#: src/page.vala:286
+msgid "对面剪贴板为空"
+msgstr "PC のクリップボードは空です"
+
+#: src/page.vala:304
+msgid "在这里输入要发送的文本……\n使用 primary 鼠标中键粘贴文本模式，避免污染 clipboard 剪贴板。AI 的 TUI 界面拦截鼠标，此时需先在电脑按下 shift 键，再点发送按钮。"
+msgstr "送信するテキストをここに入力……\nCLIPBOARD を上書きしない PRIMARY の中クリック貼り付け方式を使います。AI の TUI がマウスを奪う場合は、PC 側で Shift キーを押しながら送信ボタンを押してください。"
+
+#: src/page.vala:305
+msgid "发送后回车"
+msgstr "送信後に Enter を押す"
+
+#: src/page.vala:306
+msgid "发送后清空"
+msgstr "送信後にクリアする"
+
+#: src/page.vala:307
+msgid "粘贴到电脑"
+msgstr "PC に貼り付ける"
+
+#: src/page.vala:309
+msgid "获取对面的 clipboard 剪贴板内容，根据内容下载文件或者复制文本。"
+msgstr "PC の clipboard クリップボードの内容を取得し、ファイルのダウンロードまたはテキストのコピーを行います。"
+
+#: src/page.vala:310
+msgid "获取对面的剪贴板"
+msgstr "PC のクリップボードを取得"
+
+#: src/server.vala:28
+msgid "无效监听地址: "
+msgstr "無効なリッスンアドレス: "
+
+#: src/server.vala:97
+msgid "请求格式错误"
+msgstr "リクエストの形式が正しくありません"
+
+#: src/server.vala:130
+msgid "token 无效"
+msgstr "トークンが無効です"
+
+#: src/server.vala:239
+msgid "请求体过大"
+msgstr "リクエストボディが大きすぎます"
+
+#: src/server.vala:244
+msgid "读取请求体失败"
+msgstr "リクエストボディの読み込みに失敗しました"
+
+#: src/server.vala:249
+msgid "JSON 解析失败"
+msgstr "JSON の解析に失敗しました"
+
+#: src/server.vala:266
+msgid "文本为空"
+msgstr "テキストが空です"
+
+#: src/server.vala:270
+#, c-format
+msgid "文本过长（上限 %d 字符）"
+msgstr "テキストが長すぎます（上限 %d 文字）"
+
+#: src/server.vala:276
+msgid "写 PRIMARY 选区失败"
+msgstr "PRIMARY 選択領域への書き込みに失敗しました"
+
+#: src/server.vala:283
+msgid "文本已写入 PRIMARY 选区，但无法自动点中键，请在目标框内手动按中键粘贴"
+msgstr "テキストを PRIMARY 選択領域に書き込みましたが、中クリックを自動実行できませんでした。入力先で手動で中クリックして貼り付けてください"
+
+#: src/server.vala:304
+msgid "未知"
+msgstr "不明"
+
+#: src/server.vala:336 src/server.vala:366
+msgid "无效的文件编号"
+msgstr "無効なファイル番号です"
+
+#: src/server.vala:342 src/server.vala:371
+msgid "文件编号不存在"
+msgstr "ファイル番号が存在しません"
+
+#: src/server.vala:376
+msgid "文件已不存在"
+msgstr "ファイルはすでに存在しません"
+
+#: src/server.vala:380
+msgid "目录请使用 ZIP 打包下载"
+msgstr "フォルダは ZIP ダウンロードをご利用ください"
+
+#: src/server.vala:435
+msgid "没有可下载的文件"
+msgstr "ダウンロードできるファイルがありません"
+
+#: src/server.vala:454
+msgid "缺少有效文件名"
+msgstr "有効なファイル名がありません"
+
+#: src/server.vala:458
+msgid "文件为空"
+msgstr "ファイルが空です"
+
+#: src/server.vala:490
+msgid "上传数据不完整"
+msgstr "アップロードされたデータが不完全です"
+
+#: src/server.vala:495
+#, c-format
+msgid "保存失败：%s"
+msgstr "保存に失敗しました：%s"
+
+#: src/server.vala:500
+msgid "上传失败"
+msgstr "アップロードに失敗しました"
+
+#: src/server.vala:504
+msgid "手机文件已上传"
+msgstr "スマホのファイルを受け取りました"
+
+#: src/server.vala:505
+#, c-format
+msgid "%s（%s）\n保存到 %s"
+msgstr "%s（%s）\n保存先：%s"
+
+#: src/util.vala:338
+msgid "无法创建临时目录"
+msgstr "一時ディレクトリを作成できません"
+
+#: src/util.vala:358
+msgid "打包失败（请确认已安装 zip 命令）"
+msgstr "アーカイブ作成に失敗しました（zip コマンドがインストールされているか確認してください）"
+
+#: src/util.vala:376
+msgid "读取打包文件失败"
+msgstr "作成したアーカイブの読み込みに失敗しました"

@@ -1,8 +1,15 @@
 [Desktop Entry]
 Type=Application
 Name=手机粘贴
+Name[zh_CN]=手机粘贴
 Name[en]=Phone Paste
 Comment=局域网手机文本粘贴与文件互传（二维码扫码）
+Comment[zh_CN]=局域网手机文本粘贴与文件互传（二维码扫码）
+Comment[en]=LAN text paste and file transfer with QR code
+Comment[de]=Texteinfügen und Dateiaustausch im lokalen Netzwerk (QR-Code)
+Comment[fr]=Collage de texte et transfert de fichiers sur le réseau local (QR code)
+Comment[ja]=QR コードで LAN 内のテキスト貼り付けとファイル転送
+Comment[ko]=QR 코드로 LAN 텍스트 붙여넣기 및 파일 전송
 Exec=phone-paste
 Icon=io.github.eexpress.PhonePaste
 Terminal=false

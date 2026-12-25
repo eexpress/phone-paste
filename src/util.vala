@@ -330,12 +330,12 @@ namespace PhonePaste {
         Posix.rmdir (path);
     }
 
-    public string? build_share_zip (string[] paths, out uint8[] data) {
+    public string? build_share_zip (string[] paths, out uint8[] data, string? lang = null) {
         data = new uint8[0];
         string tmp_dir = Path.build_filename (Environment.get_tmp_dir (),
             "phone-share-" + random_hex (6));
         if (DirUtils.create_with_parents (tmp_dir, 0700) != 0) {
-            return "无法创建临时目录";
+            return tr_lang (lang, "无法创建临时目录");
         }
         string[] entry_names = new string[paths.length + 1];
         string[] zip_args = new string[paths.length + 4];
@@ -355,7 +355,7 @@ namespace PhonePaste {
         RunResult? rr = run_tool ("zip", zip_args, null, 120000, tmp_dir, false);
         if (rr == null || rr.exit_code != 0 || rr.timed_out) {
             remove_dir_recursive (tmp_dir);
-            return "打包失败（请确认已安装 zip 命令）";
+            return tr_lang (lang, "打包失败（请确认已安装 zip 命令）");
         }
         string zip_path = Path.build_filename (tmp_dir, "files.zip");
         string contents;
@@ -373,7 +373,7 @@ namespace PhonePaste {
             ok = false;
         }
         remove_dir_recursive (tmp_dir);
-        return ok ? null : "读取打包文件失败";
+        return ok ? null : tr_lang (lang, "读取打包文件失败");
     }
 
     public string random_hex (int nbytes) {

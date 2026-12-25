@@ -1,10 +1,10 @@
 namespace PhonePaste {
     public const string PAGE = """<!doctype html>
-<html lang="zh-CN">
+<html lang="__HTML_LANG__">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>手机粘贴</title>
+<title>__TITLE__</title>
 <style>
   :root { color-scheme: light dark; }
   * { box-sizing: border-box; }
@@ -14,6 +14,8 @@ namespace PhonePaste {
     max-width: 560px; margin-inline: auto;
   }
   h1 { font-size: 18px; margin: 0 0 16px; }
+  .lang-bar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+  .lang-bar select { font-size: 13px; padding: 4px 8px; border-radius: 8px; border: 1px solid #8886; background: transparent; color: inherit; }
   textarea {
     width: 100%; height: auto; min-height: auto; padding: 12px; line-height: 1.5;
     font-size: 16px; border: 1px solid #8886; border-radius: 12px;
@@ -36,27 +38,44 @@ namespace PhonePaste {
 </style>
 </head>
 <body>
-  <textarea id="text" rows="6" placeholder="在这里输入要发送的文本……&#10;使用 primary 鼠标中键粘贴文本模式，避免污染 clipboard 剪贴板。AI 的 TUI 界面拦截鼠标，此时需先在电脑按下 shift 键，再点发送按钮。" autofocus></textarea>
+  <div class="lang-bar"><select id="lang-select" aria-label="Language">
+    <option value="zh_CN">简体中文</option>
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+    <option value="de">Deutsch</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+  </select></div>
+  <textarea id="text" rows="6" placeholder="__PLACEHOLDER__" autofocus></textarea>
   <div class="row">
-    <label><input type="checkbox" id="enter"> 发送后回车</label>
-    <label><input type="checkbox" id="clear" checked> 发送后清空</label>
+    <label><input type="checkbox" id="enter"> __ENTER_AFTER__</label>
+    <label><input type="checkbox" id="clear" checked> __CLEAR_AFTER__</label>
   </div>
   <div class="row">
-    <button id="send">粘贴到电脑</button>
+    <button id="send">__PASTE_BTN__</button>
   </div>
   <div class="row">
-    <button id="upload">上传文件到电脑</button>
+    <button id="upload">__UPLOAD_BTN__</button>
   </div>
   <div class="watch-divider"></div>
-  <div class="watch-note">获取对面的 clipboard 剪贴板内容，根据内容下载文件或者复制文本。</div>
+  <div class="watch-note">__WATCH_NOTE__</div>
   <div class="row">
-    <button id="download">获取对面的剪贴板</button>
+    <button id="download">__DOWNLOAD_BTN__</button>
   </div>
   <input type="file" id="file-input" multiple hidden>
   <progress id="progress" max="100" value="0" hidden></progress>
   <div class="status" id="status"></div>
 <script>
   const TOKEN = __TOKEN__;
+  const I18N = __I18N_JSON__;
+  function fmt(s, ...args) { return s.replace(/\{(\d+)\}/g, (_, i) => args[Number(i) - 1]); }
+  const langSelect = document.getElementById('lang-select');
+  langSelect.value = __CURRENT_LANG_JSON__;
+  langSelect.addEventListener('change', () => {
+    const u = new URL(location.href);
+    u.searchParams.set('lang', langSelect.value);
+    location.href = u.toString();
+  });
   const statusEl = document.getElementById('status');
   const textEl = document.getElementById('text');
   const enterEl = document.getElementById('enter');
@@ -74,9 +93,9 @@ namespace PhonePaste {
 
   async function send() {
     const text = textEl.value;
-    if (!text) { setStatus('先输入文本', 'err'); return; }
+    if (!text) { setStatus(I18N.emptyText, 'err'); return; }
     sendBtn.disabled = true;
-    setStatus('发送中…');
+    setStatus(I18N.sending);
     try {
       const r = await fetch('/paste?token=' + encodeURIComponent(TOKEN), {
         method: 'POST',
@@ -87,15 +106,15 @@ namespace PhonePaste {
       if (j.ok && j.warning) {
         setStatus(j.warning, 'warn');
       } else if (j.ok) {
-        setStatus('已粘贴到电脑 ✓');
+        setStatus(I18N.pastedOk);
       } else {
-        setStatus('失败：' + (j.error || r.status), 'err');
+        setStatus(fmt(I18N.failFmt, j.error || r.status), 'err');
       }
       if (j.ok && clearEl.checked) {
         textEl.value = '';
       }
     } catch (e) {
-      setStatus('网络错误：' + e, 'err');
+      setStatus(fmt(I18N.netErrFmt, e), 'err');
     } finally {
       sendBtn.disabled = false;
     }
@@ -104,7 +123,7 @@ namespace PhonePaste {
   function resetUpload() {
     uploadBtn.disabled = false;
     fileInput.disabled = false;
-    uploadBtn.textContent = '上传文件到电脑';
+    uploadBtn.textContent = I18N.uploadBtn;
     fileInput.value = '';
   }
 
@@ -128,7 +147,7 @@ namespace PhonePaste {
         }
       };
 
-      xhr.onerror = () => resolve({ ok: false, error: '网络错误' });
+      xhr.onerror = () => resolve({ ok: false, error: I18N.netErrPlain });
       xhr.send(file);
     });
   }
@@ -146,13 +165,13 @@ namespace PhonePaste {
 
     for (let i = 0; i < files.length; i++) {
       const file = files[i];
-      setStatus('正在上传第 ' + (i + 1) + '/' + files.length + ' 个：' + file.name);
+      setStatus(fmt(I18N.uploadingItem, i + 1, files.length, file.name));
       const result = await uploadOne(file, (loaded) => {
         const percent = totalBytes > 0
           ? Math.round((completedBytes + loaded) / totalBytes * 100)
           : Math.round((i + 1) / files.length * 100);
         progress.value = percent;
-        uploadBtn.textContent = '上传中 ' + (i + 1) + '/' + files.length + '（' + percent + '%）';
+        uploadBtn.textContent = fmt(I18N.uploadProgress, i + 1, files.length, percent);
       });
       completedBytes += file.size;
       progress.value = totalBytes > 0
@@ -170,10 +189,10 @@ namespace PhonePaste {
     resetUpload();
 
     if (!failed.length) {
-      const detail = saved.length <= 3 ? '：' + saved.join('、') : '';
-      setStatus('已上传 ' + saved.length + ' 个文件到下载目录' + detail + ' ✓');
+      const detail = saved.length <= 3 ? fmt(I18N.detailPrefix, saved.join(I18N.listSep)) : '';
+      setStatus(fmt(I18N.uploadedOk, saved.length, detail));
     } else {
-      setStatus('成功 ' + saved.length + ' 个，失败 ' + failed.length + ' 个：' + failed.join('；'), 'err');
+      setStatus(fmt(I18N.uploadPartial, saved.length, failed.length, failed.join(I18N.errSep)), 'err');
     }
   }
 
@@ -184,13 +203,13 @@ namespace PhonePaste {
     const valid = files.filter(file => file.size > 0);
     const emptyCount = files.length - valid.length;
     if (!valid.length) {
-      setStatus('所选文件均为空文件，未上传', 'err');
+      setStatus(I18N.allEmpty, 'err');
       fileInput.value = '';
       return;
     }
     uploadFiles(valid).then(() => {
       if (emptyCount) {
-        setStatus(statusEl.textContent + '；另有 ' + emptyCount + ' 个空文件已跳过', 'warn');
+        setStatus(statusEl.textContent + fmt(I18N.skippedEmpty, emptyCount), 'warn');
       }
     });
   });
@@ -198,18 +217,18 @@ namespace PhonePaste {
   async function fetchClipboard() {
     const oldText = downloadBtn.textContent;
     downloadBtn.disabled = true;
-    downloadBtn.textContent = '获取中…';
+    downloadBtn.textContent = I18N.fetching;
     try {
       const r = await fetch('/clipboard?token=' + encodeURIComponent(TOKEN));
       const j = await r.json();
       if (!j.ok) {
-        setStatus('获取失败：' + (j.error || r.status), 'err');
+        setStatus(fmt(I18N.fetchFail, j.error || r.status), 'err');
         return;
       }
       const kind = j.kind || 'empty';
       if (kind === 'text') {
         textEl.value = j.text || '';
-        setStatus('已粘贴到输入栏 ✓');
+        setStatus(I18N.pastedToInput);
         return;
       }
       if (kind === 'files') {
@@ -222,9 +241,9 @@ namespace PhonePaste {
         location.href = url;
         return;
       }
-      setStatus('对面剪贴板为空', 'warn');
+      setStatus(I18N.clipEmpty, 'warn');
     } catch (e) {
-      setStatus('网络错误：' + e, 'err');
+      setStatus(fmt(I18N.netErrFmt, e), 'err');
     } finally {
       downloadBtn.disabled = false;
       downloadBtn.textContent = oldText;
@@ -242,7 +261,56 @@ namespace PhonePaste {
 </html>
 """;
 
-    public string render_page (string token) {
-        return PAGE.replace ("__TOKEN__", json_quote (token));
+    private string i18n_json (string? lang) {
+        var sb = new StringBuilder ("{");
+        string[,] items = {
+            { "emptyText", tr_lang (lang, "先输入文本") },
+            { "sending", tr_lang (lang, "发送中…") },
+            { "pastedOk", tr_lang (lang, "已粘贴到电脑 ✓") },
+            { "failFmt", tr_lang (lang, "失败：{1}") },
+            { "netErrFmt", tr_lang (lang, "网络错误：{1}") },
+            { "uploadBtn", tr_lang (lang, "上传文件到电脑") },
+            { "uploadingItem", tr_lang (lang, "正在上传第 {1}/{2} 个：{3}") },
+            { "uploadProgress", tr_lang (lang, "上传中 {1}/{2}（{3}%）") },
+            { "netErrPlain", tr_lang (lang, "网络错误") },
+            { "detailPrefix", tr_lang (lang, "：{1}") },
+            { "listSep", tr_lang (lang, "、") },
+            { "errSep", tr_lang (lang, "；") },
+            { "uploadedOk", tr_lang (lang, "已上传 {1} 个文件到下载目录{2} ✓") },
+            { "uploadPartial", tr_lang (lang, "成功 {1} 个，失败 {2} 个：{3}") },
+            { "allEmpty", tr_lang (lang, "所选文件均为空文件，未上传") },
+            { "skippedEmpty", tr_lang (lang, "；另有 {1} 个空文件已跳过") },
+            { "fetching", tr_lang (lang, "获取中…") },
+            { "fetchFail", tr_lang (lang, "获取失败：{1}") },
+            { "pastedToInput", tr_lang (lang, "已粘贴到输入栏 ✓") },
+            { "clipEmpty", tr_lang (lang, "对面剪贴板为空") },
+        };
+        for (int i = 0; i < items.length[0]; i++) {
+            if (i > 0) sb.append_c (',');
+            sb.append (json_quote (items[i, 0]));
+            sb.append_c (':');
+            sb.append (json_quote (items[i, 1]));
+        }
+        sb.append_c ('}');
+        return sb.str;
+    }
+
+    public string render_page (string token, string? lang = null) {
+        string cur = lang ?? (normalize_lang (Intl.get_language_names ()[0]) ?? "zh_CN");
+        string html_lang = cur.replace ("_", "-");
+        string page = PAGE
+            .replace ("__HTML_LANG__", html_lang)
+            .replace ("__TITLE__", html_escape (tr_lang (lang, "手机粘贴")))
+            .replace ("__PLACEHOLDER__", html_escape (tr_lang (lang, "在这里输入要发送的文本……\n使用 primary 鼠标中键粘贴文本模式，避免污染 clipboard 剪贴板。AI 的 TUI 界面拦截鼠标，此时需先在电脑按下 shift 键，再点发送按钮。")))
+            .replace ("__ENTER_AFTER__", html_escape (tr_lang (lang, "发送后回车")))
+            .replace ("__CLEAR_AFTER__", html_escape (tr_lang (lang, "发送后清空")))
+            .replace ("__PASTE_BTN__", html_escape (tr_lang (lang, "粘贴到电脑")))
+            .replace ("__UPLOAD_BTN__", html_escape (tr_lang (lang, "上传文件到电脑")))
+            .replace ("__WATCH_NOTE__", html_escape (tr_lang (lang, "获取对面的 clipboard 剪贴板内容，根据内容下载文件或者复制文本。")))
+            .replace ("__DOWNLOAD_BTN__", html_escape (tr_lang (lang, "获取对面的剪贴板")))
+            .replace ("__TOKEN__", json_quote (token))
+            .replace ("__I18N_JSON__", i18n_json (lang))
+            .replace ("__CURRENT_LANG_JSON__", json_quote (cur));
+        return page;
     }
 }
