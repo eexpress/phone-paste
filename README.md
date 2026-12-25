@@ -38,7 +38,7 @@ LANG=de_DE.UTF-8 ./build/phone-paste
 LANG=ja_JP.UTF-8 ./build/phone-paste --help
 ```
 
-手机网页语言选择顺序为：URL 里的 `?lang=`（右上角下拉框切换时会自动带上）→ 浏览器请求的 `Accept-Language`（按 q 权重挑选首个受支持语言）→ 电脑系统 locale。
+手机网页语言选择顺序为：URL 里的 `?lang=`（点击网页第一行的国旗即可切换）→ 浏览器请求的 `Accept-Language`（按 q 权重挑选首个受支持语言）→ 电脑系统 locale。
 指定语言的请求通过 `uselocale` 在线程内读取翻译，HTTP 多线程并发时不会互相串语言。
 
 程序按下面的顺序找翻译目录（环境变量或目录内含有当前语言的 `phone-paste.mo` 才命中）：

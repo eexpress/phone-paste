@@ -14,8 +14,9 @@ namespace PhonePaste {
     max-width: 560px; margin-inline: auto;
   }
   h1 { font-size: 18px; margin: 0 0 16px; }
-  .lang-bar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
-  .lang-bar select { font-size: 13px; padding: 4px 8px; border-radius: 8px; border: 1px solid #8886; background: transparent; color: inherit; }
+  .lang-flags { text-align: center; font-size: 24px; line-height: 1.4; margin: 0 0 16px; letter-spacing: 6px; }
+  .lang-flags a { text-decoration: none; opacity: 0.4; }
+  .lang-flags a.on { opacity: 1; }
   textarea {
     width: 100%; height: auto; min-height: auto; padding: 12px; line-height: 1.5;
     font-size: 16px; border: 1px solid #8886; border-radius: 12px;
@@ -38,14 +39,7 @@ namespace PhonePaste {
 </style>
 </head>
 <body>
-  <div class="lang-bar"><select id="lang-select" aria-label="Language">
-    <option value="zh_CN">简体中文</option>
-    <option value="en">English</option>
-    <option value="fr">Français</option>
-    <option value="de">Deutsch</option>
-    <option value="ja">日本語</option>
-    <option value="ko">한국어</option>
-  </select></div>
+  <p class="lang-flags">__LANG_FLAGS__</p>
   <textarea id="text" rows="6" placeholder="__PLACEHOLDER__" autofocus></textarea>
   <div class="row">
     <label><input type="checkbox" id="enter"> __ENTER_AFTER__</label>
@@ -69,13 +63,6 @@ namespace PhonePaste {
   const TOKEN = __TOKEN__;
   const I18N = __I18N_JSON__;
   function fmt(s, ...args) { return s.replace(/\{(\d+)\}/g, (_, i) => args[Number(i) - 1]); }
-  const langSelect = document.getElementById('lang-select');
-  langSelect.value = __CURRENT_LANG_JSON__;
-  langSelect.addEventListener('change', () => {
-    const u = new URL(location.href);
-    u.searchParams.set('lang', langSelect.value);
-    location.href = u.toString();
-  });
   const statusEl = document.getElementById('status');
   const textEl = document.getElementById('text');
   const enterEl = document.getElementById('enter');
@@ -298,6 +285,14 @@ namespace PhonePaste {
     public string render_page (string token, string? lang = null) {
         string cur = lang ?? (normalize_lang (Intl.get_language_names ()[0]) ?? "zh_CN");
         string html_lang = cur.replace ("_", "-");
+        string[] codes = { "zh_CN", "en", "fr", "de", "ja", "ko" };
+        string[] flags = { "🇨🇳", "🇬🇧", "🇫🇷", "🇩🇪", "🇯🇵", "🇰🇷" };
+        var lsb = new StringBuilder ();
+        for (int i = 0; i < codes.length; i++) {
+            string cls = codes[i] == cur ? " class=\"on\"" : "";
+            lsb.append_printf ("<a%s href=\"?token=%s&amp;lang=%s\">%s</a>",
+                cls, html_escape (token), codes[i], flags[i]);
+        }
         string page = PAGE
             .replace ("__HTML_LANG__", html_lang)
             .replace ("__TITLE__", html_escape (tr_lang (lang, "手机粘贴")))
@@ -310,7 +305,7 @@ namespace PhonePaste {
             .replace ("__DOWNLOAD_BTN__", html_escape (tr_lang (lang, "获取对面的剪贴板")))
             .replace ("__TOKEN__", json_quote (token))
             .replace ("__I18N_JSON__", i18n_json (lang))
-            .replace ("__CURRENT_LANG_JSON__", json_quote (cur));
+            .replace ("__LANG_FLAGS__", lsb.str);
         return page;
     }
 }
