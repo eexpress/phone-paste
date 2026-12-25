@@ -4,6 +4,8 @@
 
 从 `~/bin/phone_paste.py` 移植的 Vala 实现。GTK4 桌面窗口用 libqrcodegen 库绘制矢量二维码，二维码下方显示可鼠标选中复制的 URL 和「复制」按钮；正常运行终端无输出。
 
+![手机网页界面：第一行六国国旗切换语言](phone-paste.jpg)
+
 ## 功能
 
 - 局域网 HTTP 服务 + 一次性随机 token 校验（`--port` 默认 8765，`--host` 默认 `0.0.0.0`）。
