@@ -1,0 +1,27 @@
+Source: phone-paste
+Section: utils
+Priority: optional
+Maintainer: eexpress <eexpress@163.com>
+Build-Depends: debhelper-compat (= 13),
+ meson,
+ valac,
+ pkgconf,
+ gettext,
+ libgtk-4-dev,
+ libqrcodegen-dev
+Rules-Requires-Root: no
+Homepage: https://github.com/eexpress/phone-paste
+
+Package: phone-paste
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends},
+ zip,
+ wl-clipboard,
+ libnotify-bin,
+ iproute2
+Recommends: ydotool, acl
+Description: LAN text paste and file transfer between phone and computer
+ phone-paste provides a GTK4 window with a vector QR code for a local HTTP
+ service, letting a phone browser paste text to the computer, upload files
+ to the downloads directory, and fetch clipboard text or files from the
+ computer. The interface, notifications and web page support six languages.
