@@ -1,0 +1,45 @@
+%global debug_package %{nil}
+Name:           phone-paste
+Version:        2.0.0
+Release:        1%{?dist}
+Summary:        局域网手机文本粘贴与文件互传工具（GTK4 二维码窗口）
+
+License:        MIT
+Source0:        %{name}-%{version}.tar.gz
+
+BuildRequires:  gcc
+BuildRequires:  vala
+BuildRequires:  meson
+BuildRequires:  ninja-build
+BuildRequires:  gtk4-devel
+BuildRequires:  libqrcodegen-devel
+
+Requires:       zip
+Requires:       wl-clipboard
+Requires:       libnotify
+Requires:       iproute
+
+%description
+从 phone_paste.py 移植的 Vala/GTK4 实现。桌面窗口显示局域网服务地址的矢量二维码
+（libqrcodegen 生成矩阵）与 URL，手机浏览器扫码后可在网页向电脑粘贴文本
+（写 PRIMARY 选区并注入鼠标中键，不污染 CLIPBOARD）、上传文件到下载目录、
+读取并下载电脑剪贴板中的文本或文件。
+
+%prep
+%autosetup -n %{name}-%{version}
+
+%build
+%meson
+%meson_build
+
+%install
+%meson_install
+
+%files
+%{_bindir}/phone-paste
+%{_datadir}/applications/io.github.eexpress.PhonePaste.desktop
+%{_datadir}/icons/hicolor/scalable/apps/io.github.eexpress.PhonePaste.svg
+
+%changelog
+* Fri Dec 25 2026 eexpress - 2.0.0-1
+- 初始 RPM 打包：Vala/GTK4 移植版，libqrcodegen 内置二维码绘制

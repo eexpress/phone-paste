@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=手机粘贴
+Name[en]=Phone Paste
+Comment=局域网手机文本粘贴与文件互传（二维码扫码）
+Exec=phone-paste
+Icon=io.github.eexpress.PhonePaste
+Terminal=false
+Categories=Utility;Network;
+Keywords=paste;clipboard;qr;phone;
