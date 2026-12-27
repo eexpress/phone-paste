@@ -98,6 +98,8 @@ jobs:
               tail -n 200 build-rpm.log
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
+            msg="$(tail -n 120 build-rpm.log | sed -e 's/%/%25/g' -e 's/\\r//g' | awk '{printf "%s%%0A", $0}')"
+            echo "::error title=Fedora RPM 构建失败（exit ${rc}）::${msg}"
             exit "$rc"
           fi
           ls -lh out-rpm
