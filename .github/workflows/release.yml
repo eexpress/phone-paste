@@ -58,14 +58,15 @@ jobs:
 
       - name: 在 fedora:45 容器内构建并校验 RPM
         run: |
-          set -euo pipefail
+          set -uo pipefail
           VERSION="${RELEASE_TAG#v}"
           mkdir -p out-rpm
+          rc=0
           docker run --rm -i \
             -e VERSION="$VERSION" \
             -v "$GITHUB_WORKSPACE:/src:ro" \
             -v "$GITHUB_WORKSPACE/out-rpm:/out" \
-            fedora:45 bash -euxo pipefail <<'RPM_CONTAINER_EOF'
+            fedora:45 bash -euxo pipefail > build-rpm.log 2>&1 <<'RPM_CONTAINER_EOF' || rc=$?
           dnf install -y --setopt=install_weak_deps=False \
             git-core tar gzip patch rpm-build redhat-rpm-config rpmdevtools \
             meson ninja-build gcc vala pkgconf-pkg-config \
@@ -82,11 +83,23 @@ jobs:
           test "${#rpms[@]}" -eq 1
           cp "${rpms[0]}" /out/
           rpm -qp --info "${rpms[0]}"
-          rpm -qlp "${rpms[0]}" | grep -qx '/usr/bin/phone-paste'
-          bin="$(find "$HOME/rpmbuild/BUILD" -maxdepth 4 -type f -name phone-paste -executable | head -n 1)"
+          rpm -qlp "${rpms[0]}" > /tmp/pkg-files.txt
+          grep -qxF '/usr/bin/phone-paste' /tmp/pkg-files.txt
+          bin="$(find "$HOME/rpmbuild/BUILD" -maxdepth 4 -type f -name phone-paste -executable -print -quit)"
           test -n "$bin"
-          "$bin" --help | grep -q '用法'
+          "$bin" --help > /tmp/help.txt 2>&1
+          grep -q '用法' /tmp/help.txt
           RPM_CONTAINER_EOF
+          tail -n 30 build-rpm.log
+          if [ "$rc" -ne 0 ]; then
+            {
+              echo "### Fedora RPM 构建失败（容器退出码 $rc）"
+              echo '```text'
+              tail -n 200 build-rpm.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit "$rc"
+          fi
           ls -lh out-rpm
 
       - name: 上传 RPM 构件
@@ -107,14 +120,15 @@ jobs:
 
       - name: 在 ubuntu:26.10 容器内构建并校验 DEB
         run: |
-          set -euo pipefail
+          set -uo pipefail
           VERSION="${RELEASE_TAG#v}"
           mkdir -p out-deb
+          rc=0
           docker run --rm -i \
             -e VERSION="$VERSION" \
             -v "$GITHUB_WORKSPACE:/src:ro" \
             -v "$GITHUB_WORKSPACE/out-deb:/out" \
-            ubuntu:26.10 bash -euxo pipefail <<'DEB_CONTAINER_EOF'
+            ubuntu:26.10 bash -euxo pipefail > build-deb.log 2>&1 <<'DEB_CONTAINER_EOF' || rc=$?
           export DEBIAN_FRONTEND=noninteractive
           apt-get update
           apt-get install -y --no-install-recommends \
@@ -132,11 +146,23 @@ jobs:
           test "${#debs[@]}" -eq 1
           cp "${debs[0]}" /out/
           dpkg-deb --info "${debs[0]}"
-          dpkg-deb --contents "${debs[0]}" | grep -q './usr/bin/phone-paste'
-          bin="$(find /tmp/build-src -maxdepth 4 -type f -name phone-paste -executable | head -n 1)"
+          dpkg-deb --contents "${debs[0]}" > /tmp/pkg-files.txt
+          grep -q 'usr/bin/phone-paste' /tmp/pkg-files.txt
+          bin="$(find /tmp/build-src -maxdepth 4 -type f -name phone-paste -executable -print -quit)"
           test -n "$bin"
-          "$bin" --help | grep -q '用法'
+          "$bin" --help > /tmp/help.txt 2>&1
+          grep -q '用法' /tmp/help.txt
           DEB_CONTAINER_EOF
+          tail -n 30 build-deb.log
+          if [ "$rc" -ne 0 ]; then
+            {
+              echo "### Ubuntu DEB 构建失败（容器退出码 $rc）"
+              echo '```text'
+              tail -n 200 build-deb.log
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit "$rc"
+          fi
           ls -lh out-deb
 
       - name: 上传 DEB 构件
