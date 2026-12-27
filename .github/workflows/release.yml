@@ -85,9 +85,8 @@ jobs:
           rpm -qp --info "${rpms[0]}"
           rpm -qlp "${rpms[0]}" > /tmp/pkg-files.txt
           grep -qxF '/usr/bin/phone-paste' /tmp/pkg-files.txt
-          bin="$(find "$HOME/rpmbuild/BUILD" -maxdepth 4 -type f -name phone-paste -executable -print -quit)"
-          test -n "$bin"
-          "$bin" --help > /tmp/help.txt 2>&1
+          dnf install -y "${rpms[0]}"
+          phone-paste --help > /tmp/help.txt 2>&1
           grep -q '用法' /tmp/help.txt
           RPM_CONTAINER_EOF
           tail -n 30 build-rpm.log
