@@ -1,6 +1,6 @@
 %global debug_package %{nil}
 Name:           phone-paste
-Version:        1.1.0
+Version:        1.1.1
 Release:        1%{?dist}
 Summary:        局域网手机文本粘贴与文件互传工具（GTK4 二维码窗口）
 
@@ -43,6 +43,10 @@ Requires:       iproute
 %{_datadir}/icons/hicolor/scalable/apps/io.github.eexpress.PhonePaste.svg
 
 %changelog
+* Sun Dec 27 2026 eexpress - 1.1.1-1
+- 新增 GitHub Actions Release 工作流（fedora:45 构 RPM、ubuntu:26.10 构 DEB）、
+  版本一致性校验与 CHANGELOG 驱动的 Release 说明
+- 仓库不再跟踪本地预编译包，README 徽章改指最新 Release 附件
 * Fri Dec 25 2026 eexpress - 1.1.0-1
 - 接入 gettext 多语言：简体中文、英语、法语、德语、日语、韩语（含桌面窗口、命令行、手机网页与接口提示）
 - 手机网页按 Accept-Language 自动选择语言并支持页面内手动切换，打包 .mo 文件

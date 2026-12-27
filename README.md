@@ -1,6 +1,6 @@
 # phone-paste（Vala / GTK4 版）
 
-<p align="center">🇨🇳 🇬🇧 🇫🇷 🇩🇪 🇯🇵 🇰🇷 <a href="https://github.com/eexpress/phone-paste/releases/latest"><img src="https://img.shields.io/badge/RPM-Fedora%2045-blue" alt="RPM Fedora 45"></a> <a href="./phone-paste_1.1.0-1_amd64.deb"><img src="https://img.shields.io/badge/DEB-Ubuntu%2026.10-E95420?logo=ubuntu&logoColor=white" alt="DEB Ubuntu 26.10"></a></p>
+<p align="center">🇨🇳 🇬🇧 🇫🇷 🇩🇪 🇯🇵 🇰🇷 <a href="https://github.com/eexpress/phone-paste/releases/latest/download/phone-paste-1.1.1-1.fc45.x86_64.rpm"><img src="https://img.shields.io/badge/RPM-Fedora%2045-blue" alt="RPM Fedora 45"></a> <a href="https://github.com/eexpress/phone-paste/releases/latest/download/phone-paste_1.1.1-1_amd64.deb"><img src="https://img.shields.io/badge/DEB-Ubuntu%2026.10-E95420?logo=ubuntu&logoColor=white" alt="DEB Ubuntu 26.10"></a></p>
 
 从 `~/bin/phone_paste.py` 移植的 Vala 实现。GTK4 桌面窗口用 libqrcodegen 库绘制矢量二维码，二维码下方显示可鼠标选中复制的 URL 和「复制」按钮；正常运行终端无输出。
 
@@ -21,20 +21,19 @@
 
 ## 下载
 
-最新 RPM 在 [Releases](https://github.com/eexpress/phone-paste/releases/latest) 页，仓库根目录也放了一份同名的预编译包。一条命令装好：
+最新版本在 [Releases](https://github.com/eexpress/phone-paste/releases/latest) 页面。RPM 与 DEB 都由 GitHub Actions 在官方 `fedora:45`、`ubuntu:26.10` 容器里构建、校验后自动上传，仓库不再存放预编译包；推送 `v*.*.*` 注解标签即自动发布。
+
+Fedora 45（x86_64）一条命令装好：
 
 ```bash
-sudo dnf install https://github.com/eexpress/phone-paste/releases/latest/download/phone-paste-1.1.0-1.fc45.x86_64.rpm
+sudo dnf install https://github.com/eexpress/phone-paste/releases/latest/download/phone-paste-1.1.1-1.fc45.x86_64.rpm
 ```
 
-Ubuntu 26.10（Stonking Stingray）amd64 的 DEB 包也已放在仓库根目录（`phone-paste_1.1.0-1_amd64.deb`）。上传到 Releases 的附件与本地包同名时，可以直接安装：
+Ubuntu 26.10（Stonking Stingray，amd64）：
 
 ```bash
-# 仓库根目录的预编译包
-sudo apt install ./phone-paste_1.1.0-1_amd64.deb
-
-# 或安装 GitHub Release 附件
-sudo apt install https://github.com/eexpress/phone-paste/releases/latest/download/phone-paste_1.1.0-1_amd64.deb
+wget https://github.com/eexpress/phone-paste/releases/latest/download/phone-paste_1.1.1-1_amd64.deb
+sudo apt install ./phone-paste_1.1.1-1_amd64.deb
 ```
 
 DEB 依赖会自动带入运行所需的 `libqrcodegen1`、`libgtk-4-1`、`zip`、`wl-clipboard`、`libnotify-bin`、`iproute2`（推荐安装 `ydotool`、`acl`）。该包链接 Ubuntu 26.10 的 glibc / GTK4，面向 26.10；Ubuntu 26.04 LTS 等其它版本建议在本机从源码打包：
@@ -43,10 +42,39 @@ DEB 依赖会自动带入运行所需的 `libqrcodegen1`、`libgtk-4-1`、`zip`�
 sudo apt install debhelper-compat build-essential meson valac pkgconf gettext \
     libgtk-4-dev libqrcodegen-dev
 dpkg-buildpackage -us -uc -b
-sudo apt install ../phone-paste_1.1.0-1_amd64.deb
+sudo apt install ../phone-paste_1.1.1-1_amd64.deb
 ```
 
 其它发行版请按上面的依赖从源码编译。
+
+## CI 自动发布机制
+
+工作流文件：`.github/workflows/release.yml`；版本与 Release 说明校验脚本：`.github/scripts/prepare_release.py`。
+
+发布一个新版本的标准流程：
+
+1. 修改代码并完成本地构建验证，同步更新以下文件中的版本号与描述：
+   - `meson.build` 的 `version`（例如 `1.1.1`）
+   - `phone-paste.spec` 的 `Version`（新 tag 首次发布保持 `Release: 1`）与 `%changelog`
+   - `debian/changelog` 首行（例如 `1.1.1-1`）
+   - `CHANGELOG.md` 对应小节：`## [1.1.1] - YYYY-MM-DD`（这段正文会直接进入 GitHub Release 说明）
+2. 提交并推送 `main`，创建带说明的**注解标签**（workflow 会拒绝 lightweight tag）：
+
+   ```bash
+   git tag -a v1.1.1 \
+     -m "phone-paste 1.1.1" \
+     -m "安装包改由 GitHub Actions 构建发布，README 徽章指向最新 Release。详见 CHANGELOG.md。"
+   git push origin main
+   git push origin v1.1.1
+   ```
+
+3. 推送标签后无需人工干预：
+   - `verify` 拉取标签并检查 tag 为 `vX.Y.Z` 注解标签、各元数据版本一致，从 `CHANGELOG.md` 提取对应版本小节。
+   - `build-rpm` 在 `fedora:45` 容器内用 `rpmbuild -ba` 构建 RPM，校验包内文件并跑一次 `phone-paste --help` 冒烟测试。
+   - `build-deb` 在 `ubuntu:26.10` 容器内用 `desktop-file-validate` + `dpkg-buildpackage` 构建 DEB，同样校验包内容与 `--help`。
+   - 两个构建都成功后，`release` 汇总 RPM、DEB 与 `SHA256SUMS`，自动创建 GitHub Release，标题为 `phone-paste X.Y.Z`，正文为 CHANGELOG 小节加安装命令。
+   - 如果 Release 已存在（例如手动重新运行工作流），会更新说明并用同名构件覆盖上传，不生成重复 Release。
+4. 也可在 GitHub 网页 **Actions → Release → Run workflow** 输入一个已经存在的注解标签手动触发/重试发布。
 
 ## 多语言
 

@@ -1,3 +1,11 @@
+phone-paste (1.1.1-1) stonking; urgency=medium
+
+  * Add GitHub Actions release workflow building RPM and DEB in fedora:45 and
+    ubuntu:26.10 containers, plus tag/metadata consistency checks.
+  * README badges now point at the latest release assets.
+
+ -- eexpress <eexpress@163.com>  Sun, 27 Dec 2026 13:20:00 +0800
+
 phone-paste (1.1.0-1) stonking; urgency=medium
 
   * Initial Debian/Ubuntu package for phone-paste 1.1.0.
