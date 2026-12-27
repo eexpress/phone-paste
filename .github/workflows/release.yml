@@ -100,6 +100,10 @@ jobs:
             } >> "$GITHUB_STEP_SUMMARY"
             msg="$(tail -n 120 build-rpm.log | sed -e 's/%/%25/g' -e 's/\\r//g' | awk '{printf "%s%%0A", $0}')"
             echo "::error title=Fedora RPM 构建失败（exit ${rc}）::${msg}"
+            mapfile -t tail_lines < <(tail -n 8 build-rpm.log)
+            for idx in "${!tail_lines[@]}"; do
+              echo "::error title=RPM-log-${idx}::${tail_lines[$idx]//'%'/'%25'}"
+            done
             exit "$rc"
           fi
           ls -lh out-rpm
