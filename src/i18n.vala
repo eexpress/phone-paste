@@ -99,7 +99,7 @@ namespace PhonePaste {
     }
 
     // 翻译目录查找顺序：PHONE_PASTE_LOCALEDIR 环境变量 → 安装前缀的 share/locale
-    // → 可执行文件旁边的 po/（meson build 目录就是这种布局）→ <bindir>/../share/locale。
+    // → 可执行文件旁边的 po/（meson builddir 目录就是这种布局）→ <bindir>/../share/locale。
     public string find_localedir () {
         var dirs = new GenericArray<string> ();
         var env = Environment.get_variable ("PHONE_PASTE_LOCALEDIR");

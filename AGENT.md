@@ -8,7 +8,7 @@
 | 项 | 值 |
 | --- | --- |
 | 语言 / 框架 | Vala + GTK4 + GIO，二维码用系统 `libqrcodegen`（`vapi/qrcodegen.vapi` 只是本地声明） |
-| 构建系统 | Meson（`meson setup build && ninja -C build`） |
+| 构建系统 | Meson（`meson setup builddir && ninja -C builddir`） |
 | 产物 | `/usr/bin/phone-paste`、desktop 文件、SVG 图标、6 种语言 `.mo` |
 | 构建依赖 | `valac` `meson` `ninja` `gettext` `gtk4-devel`(或 `libgtk-4-dev`) `libqrcodegen-devel`(或 `libqrcodegen-dev`) |
 | 运行依赖 | `zip` `wl-clipboard` `libnotify`/`libnotify-bin` `iproute`/`iproute2`（推荐 `ydotool`、`acl`） |
@@ -51,7 +51,7 @@ git push origin v1.1.1
 本地只打 RPM（宿主机就是 Fedora 45）。DEB 只在 CI 的 `ubuntu:26.10` 容器里构建，属于发版前的测试产物，**不在本地生成**。
 
 ```bash
-tar --exclude='./.git' --exclude='./build' -czf ~/Doubao/rpmbuild/SOURCES/phone-paste-1.1.1.tar.gz \
+tar --exclude='./.git' --exclude='./builddir' -czf ~/Doubao/rpmbuild/SOURCES/phone-paste-1.1.1.tar.gz \
     --transform "s,^\.,phone-paste-1.1.1," .
 cp phone-paste.spec ~/Doubao/rpmbuild/SPECS/ && rpmbuild -ba ~/Doubao/rpmbuild/SPECS/phone-paste.spec
 rm -f ~/Doubao/rpmbuild/SOURCES/phone-paste-1.1.1.tar.gz   # tarball 只是中间产物，打完即删
@@ -70,7 +70,7 @@ rm -f ~/Doubao/rpmbuild/SOURCES/phone-paste-1.1.1.tar.gz   # tarball 只是中�
 | `build-deb` | `ubuntu:26.10` 容器 | `desktop-file-validate` → `dpkg-buildpackage -us -uc -b` → 校验包内文件 → 跑 `--help` | 1m16s |
 | `release` | ubuntu-latest | 汇总两个包 + `SHA256SUMS`，`gh release create/edit` | 7s |
 
-源码一律用 `git -C /src archive HEAD` 取干净树（不带 `.git`、不带本地 build 目录），保证"发出去的就是打的标签"。
+源码一律用 `git -C /src archive HEAD` 取干净树（不带 `.git`、不带本地 builddir 目录），保证"发出去的就是打的标签"。
 
 ## 6. 复盘：1.1.1 首轮 CI 的失败
 

@@ -93,8 +93,8 @@ sudo apt install ../phone-paste_1.1.1-1_amd64.deb
 桌面程序与命令行跟随系统 locale，临时切换可以直接看效果（用标准 locale 名）：
 
 ```bash
-LANG=de_DE.UTF-8 ./build/phone-paste
-LANG=ja_JP.UTF-8 ./build/phone-paste --help
+LANG=de_DE.UTF-8 ./builddir/phone-paste
+LANG=ja_JP.UTF-8 ./builddir/phone-paste --help
 ```
 
 手机网页语言选择顺序为：URL 里的 `?lang=`（点击网页第一行的国旗即可切换）→ 浏览器请求的 `Accept-Language`（按 q 权重挑选首个受支持语言）→ 电脑系统 locale。
@@ -104,20 +104,20 @@ LANG=ja_JP.UTF-8 ./build/phone-paste --help
 
 1. 环境变量 `PHONE_PASTE_LOCALEDIR`
 2. 安装前缀里的 `share/locale`（RPM 装完就是 `/usr/share/locale`）
-3. **可执行文件旁边的 `po/`**——所以直接在 `build/` 里跑就有译文，不必先安装
+3. **可执行文件旁边的 `po/`**——所以直接在 `builddir/` 里跑就有译文，不必先安装
 4. `<bindir>/../share/locale`
 
 编译与 `.po` 维护：
 
 ```bash
-meson setup build
-ninja -C build
-ninja -C build phone-paste-gmo         # 只生成 .mo
-ninja -C build phone-paste-pot         # 更新 po/phone-paste.pot
-ninja -C build phone-paste-update-po   # 合并 pot 到各语言 .po
-sudo ninja -C build install            # 安装二进制与 .mo 到 <prefix>/share/locale
+meson setup builddir
+ninja -C builddir
+ninja -C builddir phone-paste-gmo         # 只生成 .mo
+ninja -C builddir phone-paste-pot         # 更新 po/phone-paste.pot
+ninja -C builddir phone-paste-update-po   # 合并 pot 到各语言 .po
+sudo ninja -C builddir install            # 安装二进制与 .mo 到 <prefix>/share/locale
 ```
 
 加一门新语言：用 `msginit -i po/phone-paste.pot -o po/xx.po -l xx` 生成译文文件、填好翻译，
 把 `xx` 追加到 `po/LINGUAS`，并在 `src/i18n.vala` 的 `normalize_lang` 与 `locale_for_lang` 里补上语言映射，
-再执行 `meson setup --reconfigure build` 即可。
+再执行 `meson setup --reconfigure builddir` 即可。
