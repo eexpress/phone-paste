@@ -48,18 +48,13 @@ git push origin v1.1.1
 
 ## 4. 本地构建（发版前必须先跑通）
 
-RPM（宿主机就是 Fedora 45）：
+本地只打 RPM（宿主机就是 Fedora 45）。DEB 只在 CI 的 `ubuntu:26.10` 容器里构建，属于发版前的测试产物，**不在本地生成**。
 
 ```bash
-tar --exclude='./.git' --exclude='./build' -czf ~/rpmbuild/SOURCES/phone-paste-1.1.1.tar.gz \
+tar --exclude='./.git' --exclude='./build' -czf ~/Doubao/rpmbuild/SOURCES/phone-paste-1.1.1.tar.gz \
     --transform "s,^\.,phone-paste-1.1.1," .
-cp phone-paste.spec ~/rpmbuild/SPECS/ && rpmbuild -ba ~/rpmbuild/SPECS/phone-paste.spec
-```
-
-DEB（bwrap 里的 Ubuntu 26.10，不需要 sudo）：
-
-```bash
-cd ~/项目/phone-paste && ~/bin/ubuntu-26.10 deb
+cp phone-paste.spec ~/Doubao/rpmbuild/SPECS/ && rpmbuild -ba ~/Doubao/rpmbuild/SPECS/phone-paste.spec
+rm -f ~/Doubao/rpmbuild/SOURCES/phone-paste-1.1.1.tar.gz   # tarball 只是中间产物，打完即删
 ```
 
 产物只留最新一份：`phone-paste-X.Y.Z-1.fc45.x86_64.rpm` 放仓库根目录，**不提交**（`.gitignore` 已忽略 `*.rpm`/`*.deb`）。仓库里出现历史版本安装包属于违规操作，删掉。
